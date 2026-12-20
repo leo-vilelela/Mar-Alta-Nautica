@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maré Alta Náutica — Fornecimento de Peças</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <div class="logo">
+        <span class="logo-accent">MARÉ ALTA</span> NÁUTICA
+      </div>
+      <nav class="nav">
+        <a href="#catalogo">Catálogo de Peças</a>
+        <a href="#sobre">Fornecimento</a>
+        <a href="https://wa.me/5511951767478?text=Ol%C3%A1%2C%20gostaria%20de%20consultar%20a%20disponibilidade%20de%20pe%C3%A7as%20n%C3%A1uticas." target="_blank" rel="noopener" class="btn-whatsapp-sm">
+          WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <h1>Peças Náuticas de Alta Performance</h1>
+      <p>Fornecimento especializado de componentes originais e paralelos de primeira linha para motores de popa e embarcações.</p>
+      <div class="hero-actions">
+        <a href="#catalogo" class="btn-primary">Ver Catálogo</a>
+        <a href="https://wa.me/5511951767478?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20para%20encontrar%20uma%20pe%C3%A7a%20n%C3%A1utica." target="_blank" rel="noopener" class="btn-outline">
+          Consultar no WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main id="catalogo" class="container section">
+    <div class="section-header">
+      <h2>Catálogo de Peças</h2>
+      <p>Consulte as especificações técnicas abaixo. Não exibimos preços no site — solicite disponibilidade e cotação diretamente pelo WhatsApp.</p>
+    </div>
+
+    <div class="filters">
+      <input type="text" id="searchInput" placeholder="Buscar por nome, código ou aplicação..." />
+      <select id="categoryFilter">
+        <option value="todas">Todas as categorias</option>
+        <option value="Propulsão">Propulsão</option>
+        <option value="Arrefecimento">Arrefecimento</option>
+        <option value="Alimentação">Alimentação</option>
+        <option value="Ignição">Ignição</option>
+      </select>
+    </div>
+
+    <div id="partsGrid" class="parts-grid"></div>
+  </main>
+
+  <section id="sobre" class="about-section">
+    <div class="container">
+      <h2>Fornecimento Exclusivo de Peças</h2>
+      <p>A Maré Alta Náutica atua exclusivamente no fornecimento de peças e componentes náuticos. Trabalhamos com despacho para todo o Brasil e atendimento rápido para identificação de códigos e compatibilidade de motores.</p>
+      <a href="https://wa.me/5511951767478?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20setor%20de%20pe%C3%A7as." target="_blank" rel="noopener" class="btn-whatsapp">
+        Falar no WhatsApp: +55 11 95176-7478
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p><strong>Maré Alta Náutica</strong> — Fornecimento de Peças Náuticas</p>
+      <p>Contato: <a href="https://wa.me/5511951767478" target="_blank" rel="noopener">+55 11 95176-7478 (WhatsApp)</a></p>
+    </div>
+  </footer>
+
+  <!-- Modal de Detalhes da Peça -->
+  <div id="partModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" onclick="closeModal()"></div>
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()" aria-label="Fechar">&times;</button>
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-body">
+        <span id="modalCategory" class="badge"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalCode" class="code"></p>
+        <p id="modalDescription" class="description"></p>
+        <ul id="modalSpecs" class="specs-list"></ul>
+        <a id="modalWhatsapp" href="#" target="_blank" rel="noopener" class="btn-whatsapp full-width">
+          Consultar disponibilidade no WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
