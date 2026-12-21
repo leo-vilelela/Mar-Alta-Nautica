@@ -1,69 +1,8 @@
 const WHATSAPP_NUMBER = "5511951767478";
 
-const parts = [
-  {
-    id: 1,
-    name: "Hélice em Aço Inox 3 Pás",
-    category: "Propulsão",
-    code: "REF: HEL-INOX-3P-19",
-    image: "images/helice.jpg",
-    shortDesc: "Hélice náutica de alta resistência em aço inoxidável polido, projetada para excelente aceleração e estabilidade em cruzeiro.",
-    description: "Fabricada em aço inoxidável marítimo de alta densidade, esta hélice de 3 pás oferece menor flexão sob carga quando comparada às hélices de alumínio, proporcionando melhor desempenho em retomadas, economia de combustível em velocidade de cruzeiro e maior resistência à corrosão em água salgada.",
-    specs: [
-      "Material: Aço inoxidável marítimo polido",
-      "Número de pás: 3 pás",
-      "Aplicação: Motores de popa de média e alta potência (verificar passo e estriado)",
-      "Cubo: Compatível com sistema de bucha/absorção de impacto",
-      "Uso indicado: Água doce e salgada"
-    ]
-  },
-  {
-    id: 2,
-    name: "Kit Rotor de Bomba d'Água Completo",
-    category: "Arrefecimento",
-    code: "REF: ROT-IMP-KIT01",
-    image: "images/rotor.jpg",
-    shortDesc: "Conjunto completo para reposição da bomba d'água com rotor em borracha nitrílica, placa em aço inox, juntas e anéis de vedação.",
-    description: "Kit essencial para manter o fluxo adequado de arrefecimento do motor de popa. O rotor flexível garante pressão constante de água desde a marcha lenta até a rotação máxima, acompanhado de placa de desgaste em inox e juntas de vedação de encaixe preciso.",
-    specs: [
-      "Componentes inclusos: Rotor, placa em aço inox, juntas, o-ring e parafusos",
-      "Material do rotor: Borracha nitrílica resistente ao calor e abrasão",
-      "Bucha interna: Latão usinado",
-      "Função: Circulação contínua de água no sistema de arrefecimento"
-    ]
-  },
-  {
-    id: 3,
-    name: "Filtro de Combustível Separador de Água",
-    category: "Alimentação",
-    code: "REF: FLT-SEP-S3213",
-    image: "images/filtro.jpg",
-    shortDesc: "Conjunto separador de água e impurezas com elemento filtrante de 10 micras, copo transparente e válvula de dreno inferior.",
-    description: "Desenvolvido para proteger sistemas de injeção eletrônica e carburadores contra água condensada no tanque e partículas sólidas presentes no combustível. Possui copo coletor transparente que facilita a inspeção visual e válvula inferior para drenagem rápida.",
-    specs: [
-      "Filtragem: 10 micras",
-      "Copo coletor: Acrílico transparente com dreno",
-      "Conexões: Espigões em latão incluídos no conjunto",
-      "Cabeçote: Alumínio com pintura anticorrosiva",
-      "Compatibilidade: Linhas de combustível de motores de popa e centro-rabeta"
-    ]
-  },
-  {
-    id: 4,
-    name: "Bobina de Ignição Náutica com Cabo",
-    category: "Ignição",
-    code: "REF: BOB-IGN-7MM",
-    image: "images/bobina.jpg",
-    shortDesc: "Bobina de ignição encapsulada contra umidade e maresia, acompanhada de cabo de alta tensão 7mm e cachimbo de vela.",
-    description: "Componente de reposição elétrica projetado para suportar o ambiente marítimo severo. Seu corpo selado evita infiltrações de umidade e salinidade, entregando centelha forte e estável para partidas seguras e funcionamento regular do motor.",
-    specs: [
-      "Cabo: 7mm marine high tension core (resistor)",
-      "Cachimbo: Vedação emborrachada de alta temperatura",
-      "Isolamento: Corpo resinado resistente à umidade e vibração",
-      "Aplicação: Motores de popa 2 tempos e 4 tempos (confirmar código pelo modelo do motor)"
-    ]
-  }
-];
+const API_PARTS_URL = "http://mare-alta-api-j6cp.kymus.app/api/parts";
+
+let parts = [];
 
 const partsGrid = document.getElementById("partsGrid");
 const searchInput = document.getElementById("searchInput");
@@ -73,6 +12,53 @@ const modal = document.getElementById("partModal");
 function buildWhatsappLink(partName, partCode) {
   const text = `Olá! Tenho interesse na peça: ${partName} (${partCode}). Poderia confirmar a disponibilidade?`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}
+
+function normalizeSpecs(specs) {
+  if (Array.isArray(specs)) return specs;
+  if (typeof specs === "string") {
+    try {
+      const parsed = JSON.parse(specs);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+  return [];
+}
+
+function normalizePart(row) {
+  return {
+    id: row.id,
+    name: row.name,
+    category: row.category,
+    code: row.code,
+    image: row.image_url ?? row.image,
+    shortDesc: row.short_desc ?? row.shortDesc,
+    description: row.description,
+    specs: normalizeSpecs(row.specs)
+  };
+}
+
+async function loadParts() {
+  partsGrid.innerHTML = `<p style="color:#94a3b8; grid-column:1/-1; text-align:center;">Carregando catálogo...</p>`;
+
+  try {
+    const response = await fetch(API_PARTS_URL, {
+      headers: { Accept: "application/json" }
+    });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+    const rows = Array.isArray(data) ? data : data.parts || [];
+    parts = rows.map(normalizePart);
+    renderParts();
+  } catch (error) {
+    console.error("Erro ao buscar peças no banco:", error);
+    partsGrid.innerHTML = `<p style="color:#f87171; grid-column:1/-1; text-align:center;">Não foi possível carregar o catálogo no momento.</p>`;
+  }
 }
 
 function renderParts() {
@@ -144,4 +130,4 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeModal();
 });
 
-renderParts();
+loadParts();
