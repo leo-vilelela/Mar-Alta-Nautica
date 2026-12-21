@@ -1,6 +1,6 @@
 const WHATSAPP_NUMBER = "5511951767478";
 
-const API_PARTS_URL = "http://mare-alta-api-j6cp:8080/api/parts";
+const API_PARTS_URL = "https://mare-alta-api-j6cp.kymus.app/api/parts";
 
 let parts = [];
 
