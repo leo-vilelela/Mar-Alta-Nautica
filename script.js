@@ -1,10 +1,14 @@
 const WHATSAPP_NUMBER = "5511951767478";
 
-const API_PARTS_URL =
-  window.MARE_ALTA_API_URL ??
-  (location.hostname.includes("staging")
-    ? "https://mare-alta-api-staging-w4wh.kymus.app/api/parts"
-    : "https://mare-alta-api-j6cp.kymus.app/api/parts");
+const API_BASE_URL = window.MARE_ALTA_API_BASE || "https://mare-alta-api-j6cp.kymus.app";
+const API_PARTS_URL = `${API_BASE_URL}/api/parts`;
+
+function imageSrc(image) {
+  if (!image) return "";
+  if (/^https?:\/\//i.test(image)) return image;
+  if (image.startsWith("/")) return `${API_BASE_URL}${image}`;
+  return image;
+}
 
 let parts = [];
 
@@ -87,7 +91,7 @@ function renderParts() {
     .map(
       (part) => `
       <article class="card">
-        <img src="${part.image}" alt="${part.name}" />
+        <img src="${imageSrc(part.image)}" alt="${part.name}" />
         <div class="card-body">
           <span class="badge">${part.category}</span>
           <h3>${part.name}</h3>
@@ -108,7 +112,7 @@ function openModal(id) {
   const part = parts.find((p) => p.id === id);
   if (!part) return;
 
-  document.getElementById("modalImg").src = part.image;
+  document.getElementById("modalImg").src = imageSrc(part.image);
   document.getElementById("modalImg").alt = part.name;
   document.getElementById("modalCategory").textContent = part.category;
   document.getElementById("modalTitle").textContent = part.name;

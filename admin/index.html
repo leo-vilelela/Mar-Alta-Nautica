@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Maré Alta Náutica</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/admin/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand"><span>MARÉ ALTA</span> NÁUTICA <em>Admin</em></div>
+      <nav>
+        <a href="/">Ver catálogo</a>
+        <button id="logoutBtn" class="btn-ghost" hidden>Sair</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="loginPanel" class="card panel login-panel">
+      <h1>Acesso ao painel</h1>
+      <p class="muted">Informe o token de administrador configurado na API.</p>
+      <form id="loginForm">
+        <label for="tokenInput">Token de administrador</label>
+        <input id="tokenInput" type="password" autocomplete="off" required />
+        <button type="submit" class="btn-primary">Entrar</button>
+      </form>
+      <p id="loginError" class="error" role="alert"></p>
+    </section>
+
+    <section id="adminPanel" hidden>
+      <div class="section-head">
+        <div>
+          <h1>Catálogo de peças</h1>
+          <p class="muted" id="apiLabel"></p>
+        </div>
+        <button id="newBtn" class="btn-primary">+ Nova peça</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+
+      <div class="layout">
+        <section class="card panel">
+          <h2 id="formTitle">Nova peça</h2>
+          <form id="partForm">
+            <input type="hidden" id="partId" />
+            <div class="grid">
+              <label>Nome *<input id="name" required maxlength="160" /></label>
+              <label>Código *<input id="code" required maxlength="80" /></label>
+              <label>Categoria *<input id="category" required maxlength="80" placeholder="Propulsão, Arrefecimento..." /></label>
+              <label>Imagem (JPG, PNG, WEBP ou GIF, até 10 MB)<input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" /></label>
+            </div>
+            <div class="preview-row">
+              <img id="imagePreview" alt="Pré-visualização" hidden />
+              <span id="imageName" class="muted">Nenhuma imagem selecionada</span>
+            </div>
+            <label>Descrição curta *<input id="shortDesc" required /></label>
+            <label>Descrição completa *<textarea id="description" rows="4" required></textarea></label>
+            <label>Especificações (uma por linha)<textarea id="specs" rows="4" placeholder="Material: Aço inox&#10;Diâmetro: 19 pol"></textarea></label>
+            <div class="actions">
+              <button type="submit" id="saveBtn" class="btn-primary">Salvar peça</button>
+              <button type="button" id="cancelBtn" class="btn-ghost">Cancelar</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card panel">
+          <h2>Peças cadastradas (<span id="count">0</span>)</h2>
+          <div id="list" class="list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="/config.js"></script>
+  <script src="/admin/app.js"></script>
+</body>
+</html>
