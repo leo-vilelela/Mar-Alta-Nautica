@@ -183,7 +183,10 @@ $("imageFile").addEventListener("change", () => {
     setPreview(imageSrc(currentImageUrl), currentImageUrl || "Nenhuma imagem selecionada");
     return;
   }
-  setPreview(URL.createObjectURL(file), `${file.name} (será enviada ao salvar)`);
+  const reader = new FileReader();
+  reader.onload = () => setPreview(String(reader.result || ""), `${file.name} (será enviada ao salvar)`);
+  reader.onerror = () => setPreview("", `${file.name} (será enviada ao salvar)`);
+  reader.readAsDataURL(file);
 });
 
 $("list").addEventListener("click", (event) => {
