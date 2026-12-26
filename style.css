@@ -126,7 +126,7 @@ body {
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: url("/hero-engine.jpg?v=20261226d") 68% center / cover no-repeat;
+  background: url("/hero-engine.jpg?v=20261226e") 68% center / cover no-repeat;
 }
 
 .hero::before {
