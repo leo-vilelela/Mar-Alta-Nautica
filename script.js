@@ -49,7 +49,7 @@ function normalizePart(row) {
 }
 
 async function loadParts() {
-  partsGrid.innerHTML = `<p style="color:#94a3b8; grid-column:1/-1; text-align:center;">Carregando catálogo...</p>`;
+  partsGrid.innerHTML = `<p style="color:#4b5266; grid-column:1/-1; text-align:center;">Carregando catálogo...</p>`;
 
   try {
     const response = await fetch(API_PARTS_URL, {
@@ -65,7 +65,7 @@ async function loadParts() {
     renderParts();
   } catch (error) {
     console.error("Erro ao buscar peças no banco:", error);
-    partsGrid.innerHTML = `<p style="color:#f87171; grid-column:1/-1; text-align:center;">Não foi possível carregar o catálogo no momento.</p>`;
+    partsGrid.innerHTML = `<p style="color:#b91c1c; grid-column:1/-1; text-align:center;">Não foi possível carregar o catálogo no momento.</p>`;
   }
 }
 
@@ -83,7 +83,7 @@ function renderParts() {
   });
 
   if (filtered.length === 0) {
-    partsGrid.innerHTML = `<p style="color:#94a3b8; grid-column:1/-1; text-align:center;">Nenhuma peça encontrada com esse filtro.</p>`;
+    partsGrid.innerHTML = `<p style="color:#4b5266; grid-column:1/-1; text-align:center;">Nenhuma peça encontrada com esse filtro.</p>`;
     return;
   }
 
