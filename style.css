@@ -51,47 +51,21 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  min-height: 78px;
+  min-height: 96px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
   text-decoration: none;
-  color: var(--navy);
 }
 
-.brand-mark {
-  width: 62px;
-  height: 50px;
+.brand-logo {
+  display: block;
+  height: 80px;
+  width: auto;
   object-fit: contain;
   flex: none;
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.15;
-}
-
-.brand-name {
-  font-size: 1.18rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-}
-
-.brand-name strong {
-  color: var(--ocean);
-  font-weight: 800;
-}
-
-.brand-tagline {
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-top: 3px;
 }
 
 .nav {
@@ -414,10 +388,7 @@ body {
 }
 
 .about-content {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 48px;
-  align-items: center;
+  max-width: 780px;
 }
 
 .about-section h2 {
@@ -429,19 +400,6 @@ body {
   color: var(--sky);
   max-width: 700px;
   margin: 0 0 26px;
-}
-
-.about-brand {
-  background: var(--white);
-  border-radius: 14px;
-  padding: 14px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-}
-
-.about-brand img {
-  display: block;
-  width: 220px;
-  height: auto;
 }
 
 /* Footer */
@@ -545,7 +503,7 @@ body {
 }
 
 @media (max-width: 860px) {
-  .hero-content, .about-content {
+  .hero-content {
     grid-template-columns: 1fr;
     gap: 32px;
   }
@@ -558,6 +516,5 @@ body {
   .hero h1 { font-size: 1.95rem; }
   .hero { padding: 52px 0; }
   .nav a:not(.btn-whatsapp-sm) { display: none; }
-  .brand-tagline { display: none; }
-  .brand-mark { width: 48px; height: 40px; }
+  .brand-logo { height: 60px; }
 }
